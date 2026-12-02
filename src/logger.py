@@ -1,7 +1,9 @@
 import json
-import os
+
+
 from datetime import datetime
 from pathlib import Path
+
 
 LOG_DIR = Path("data/logs")
 LOG_FILE = LOG_DIR / "chat_log.json"

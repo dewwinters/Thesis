@@ -1,6 +1,5 @@
 from google import genai
 from google.genai import types
-
 from src import config
 from src.rag.rag_service import RAGService
 from src.services.llm_service import LLMService

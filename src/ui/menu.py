@@ -1,9 +1,10 @@
 import shutil
 import textwrap
 import time
+
+
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-
 from src import config
 from src.audio import audio_io
 from src.audio.audio_io import test_audio_hardware
@@ -25,8 +26,6 @@ class Menu:
             "6": ("⚙   Xem cấu hình hệ thống & kết nối API", self.handle_show_config),
         }
 
-    # ---- display ----
-
     def display_header(self):
         print("\n" + "=" * 75)
         print(f"🤖  {self.TITLE}")
@@ -38,8 +37,6 @@ class Menu:
             print(f"{key}. {label}")
         print("0. 🚪   Thoát chương trình")
         print("-" * 75)
-
-    # ---- shared helpers ----
 
     def _llm_ready(self) -> bool:
         if self.llm is None:
@@ -113,8 +110,6 @@ class Menu:
         full_answer = " ".join(sentences)
         log_conversation(mode=mode, question=question, answer=full_answer, chunks=chunks, sources=sources)
 
-    # ---- functions 1 & 2 ----
-
     def handle_voice_input(self):
         if not (self._llm_ready() and self.stt and self.tts):
             return
@@ -161,8 +156,6 @@ class Menu:
                     print(f"❌ Lỗi: {e}")
         except (KeyboardInterrupt, EOFError):
             print("\n↩  Quay lại menu.")
-
-    # ---- functions 3-6 ----
 
     def handle_ingest_documents(self):
         if self.rag is None:
@@ -239,8 +232,6 @@ class Menu:
         print(f"--> 🔑 Gemini API key: {'đã cấu hình' if config.GEMINI_API_KEY else 'chưa cấu hình (.env)'}")
         print(f"--> 🔊 Tốc độ đọc: x{config.TTS_SPEED}")
         print(f"--> 📦 RAG: {'đã khởi tạo' if self.rag else 'chưa khởi tạo'}")
-
-    # ---- main loop ----
 
     def run(self):
         self.display_header()
